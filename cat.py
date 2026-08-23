@@ -1,6 +1,7 @@
 from typing import List, Optional, Tuple
 
 import torch
+
 from invokeai.app.invocations.fields import (
     FluxConditioningField,
 )

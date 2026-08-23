@@ -167,7 +167,7 @@ class FluxConditioningBlendInvocation(BaseInvocation):
         # Ensure dimensions match for element-wise operations (if not already handled by slicing)
         if embeds_1.shape != embeds_2.shape:
             # Find the minimum shape across all dimensions except the last one for batching scenarios
-            min_shape_dims = [min(d1, d2) for d1, d2 in zip(embeds_1.shape[:-1], embeds_2.shape[:-1])]
+            min_shape_dims = [min(d1, d2) for d1, d2 in zip(embeds_1.shape[:-1], embeds_2.shape[:-1], strict=False)]
             embeds_1 = embeds_1[[slice(None, dim) for dim in min_shape_dims]]
             embeds_2 = embeds_2[[slice(None, dim) for dim in min_shape_dims]]
 
@@ -217,7 +217,7 @@ class FluxConditioningBlendInvocation(BaseInvocation):
                     clip_embeds_2 = clip_embeds_2.to(clip_embeds_1.device)
 
                 # Align dimensions for CLIP embeddings
-                min_shape_clip = [min(d1, d2) for d1, d2 in zip(clip_embeds_1.shape, clip_embeds_2.shape)]
+                min_shape_clip = [min(d1, d2) for d1, d2 in zip(clip_embeds_1.shape, clip_embeds_2.shape, strict=False)]
                 if clip_embeds_1.dim() > 1:
                     clip_embeds_1 = clip_embeds_1[:, : min_shape_clip[1]]
                 if clip_embeds_2.dim() > 1:
@@ -234,7 +234,7 @@ class FluxConditioningBlendInvocation(BaseInvocation):
                     t5_embeds_2 = t5_embeds_2.to(t5_embeds_1.device)
 
                 # Align dimensions for T5 embeddings
-                min_shape_t5 = [min(d1, d2) for d1, d2 in zip(t5_embeds_1.shape, t5_embeds_2.shape)]
+                min_shape_t5 = [min(d1, d2) for d1, d2 in zip(t5_embeds_1.shape, t5_embeds_2.shape, strict=False)]
                 if t5_embeds_1.dim() > 1:
                     t5_embeds_1 = t5_embeds_1[:, : min_shape_t5[1]]
                 if t5_embeds_2.dim() > 1:
