@@ -1,7 +1,6 @@
 from typing import List, Optional, Tuple
 
 import torch
-
 from invokeai.app.invocations.fields import (
     FluxConditioningField,
 )
@@ -26,7 +25,7 @@ from invokeai.invocation_api import (
     title="Concatenate Flux Conditionings",
     tags=["conditioning", "flux", "concatenate", "merge", "utility"],
     category="conditioning",
-    version="1.4.1",  # Increment version on each feature change
+    version="1.4.2",  # Increment version on each feature change
 )
 class ConcatenateFluxConditioningInvocation(BaseInvocation):
     """
@@ -42,8 +41,6 @@ class ConcatenateFluxConditioningInvocation(BaseInvocation):
     strength_1: float = InputField(
         default=1.0,
         description="Strength for the first conditioning input (multiplies its embedding tensors).",
-        ge=-2.0,
-        le=2.0,
     )
     conditioning_2: FluxConditioningField | None = InputField(
         default=None,
@@ -52,8 +49,6 @@ class ConcatenateFluxConditioningInvocation(BaseInvocation):
     strength_2: float = InputField(
         default=1.0,
         description="Strength for the second conditioning input (multiplies its embedding tensors).",
-        ge=-2.0,
-        le=2.0,
     )
     conditioning_3: FluxConditioningField | None = InputField(
         default=None,
@@ -62,8 +57,6 @@ class ConcatenateFluxConditioningInvocation(BaseInvocation):
     strength_3: float = InputField(
         default=1.0,
         description="Strength for the third conditioning input (multiplies its embedding tensors).",
-        ge=-2.0,
-        le=2.0,
     )
     conditioning_4: FluxConditioningField | None = InputField(
         default=None,
@@ -72,8 +65,6 @@ class ConcatenateFluxConditioningInvocation(BaseInvocation):
     strength_4: float = InputField(
         default=1.0,
         description="Strength for the fourth conditioning input (multiplies its embedding tensors).",
-        ge=-2.0,
-        le=2.0,
     )
     conditioning_5: FluxConditioningField | None = InputField(
         default=None,
@@ -82,8 +73,6 @@ class ConcatenateFluxConditioningInvocation(BaseInvocation):
     strength_5: float = InputField(
         default=1.0,
         description="Strength for the fifth conditioning input (multiplies its embedding tensors).",
-        ge=-2.0,
-        le=2.0,
     )
     conditioning_6: FluxConditioningField | None = InputField(
         default=None,
@@ -92,8 +81,6 @@ class ConcatenateFluxConditioningInvocation(BaseInvocation):
     strength_6: float = InputField(
         default=1.0,
         description="Strength for the sixth conditioning input (multiplies its embedding tensors).",
-        ge=-2.0,
-        le=2.0,
     )
     select_clip: int = InputField(
         default=1,
@@ -285,7 +272,7 @@ class ConcatenateFluxConditioningInvocation(BaseInvocation):
         current_t5_embeds = all_t5_embeds_tensors[0].to(target_device)
 
         # Concatenate subsequent T5 conditionings
-        for i, t5_embeds in enumerate(all_t5_embeds_tensors[1:]):  # Start from the second item if more exist
+        for _i, t5_embeds in enumerate(all_t5_embeds_tensors[1:]):  # Start from the second item if more exist
             # The original_input_num for these starts from the input that provided this t5_embed.
             # We don't explicitly need it here since it's just concatenation.
             info("Concatenating T5 embeddings...")
